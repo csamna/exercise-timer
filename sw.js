@@ -1,7 +1,7 @@
 const PREFIX = 'exercise-timer-';
-const CACHE = PREFIX + 'v1.90';
+const CACHE = PREFIX + 'v1.91';
 const ROOT = new URL('./', self.location.href);
-const SHELL = ['index.html','manifest.webmanifest','manifest-v186.webmanifest','pwa.js','sortable.min.js','icon-v189-192.png','icon-v189-512.png','favicon-v190.png'];
+const SHELL = ['index.html','manifest.webmanifest','manifest-v186.webmanifest','pwa.js','sortable.min.js','icon-v189-192.png','icon-v191-192.png','icon-v191-512.png','favicon-v190.png'];
 const URLS = SHELL.map(path => new URL(path, ROOT).href);
 
 self.addEventListener('install', event => {
