@@ -1,5 +1,5 @@
 const PREFIX = 'exercise-timer-';
-const CACHE = PREFIX + 'v1.85-icon2';
+const CACHE = PREFIX + 'v1.85-icon3';
 const ROOT = new URL('./', self.location.href);
 const SHELL = ['index.html','manifest.webmanifest','pwa.js','sortable.min.js','icon-192.png','icon-512.png'];
 const URLS = SHELL.map(path => new URL(path, ROOT).href);
