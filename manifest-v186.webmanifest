@@ -6,17 +6,17 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#112438",
+  "background_color": "#263B50",
   "theme_color": "#667eea",
   "icons": [
     {
-      "src": "./icon-v186-192.png",
+      "src": "./icon-v189-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icon-v186-512.png",
+      "src": "./icon-v189-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
