@@ -1,0 +1,14 @@
+{
+  "version": "1.92",
+  "files": [
+    "index.html",
+    "pwa.js",
+    "sortable.min.js",
+    "manifest.webmanifest",
+    "manifest-v186.webmanifest",
+    "icon-v189-192.png",
+    "icon-v191-192.png",
+    "icon-v191-512.png",
+    "favicon-v190.png"
+  ]
+}

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-pwa-version="1.92">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>운동 관리 앱 (v1.91)</title>
+    <title>운동 관리 앱 (v1.92)</title>
     <link rel="manifest" href="./manifest-v186.webmanifest">
     <meta name="theme-color" content="#667eea">
     <link rel="icon" type="image/png" sizes="192x192" href="./favicon-v190.png">
@@ -1728,6 +1728,16 @@
                         <p class="form-description">
                             운동 중 화면이 꺼지거나 다른 앱으로 전환해도 타이머가 계속 정확하게 작동하도록 도와줍니다. 둘 다 사용하는 것을 권장합니다. 일부 기기에서는 상태바에 재생 아이콘이 표시되거나 배터리 소모가 약간 늘어날 수 있습니다.
                         </p>
+                    </div>
+                    <h4 style="border-top: 1px solid var(--border-color); padding-top: 30px;">앱 버전 관리</h4>
+                    <div class="form-group">
+                        <div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:8px;"><span>현재 버전</span><strong id="pwa-current-version">Ver 1.92</strong></div>
+                        <div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:12px;"><span>최신 버전</span><strong id="pwa-latest-version">확인 전</strong></div>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                            <button type="button" id="pwa-check-update" class="btn btn-secondary" style="flex:1;">업데이트 확인</button>
+                            <button type="button" id="pwa-apply-update" class="btn btn-primary" style="flex:1;" disabled>업데이트</button>
+                        </div>
+                        <p id="pwa-update-status" class="form-description" role="status" aria-live="polite">업데이트 전까지 현재 버전을 유지합니다.</p>
                     </div>
                     <h4 style="border-top: 1px solid var(--border-color); padding-top: 30px;">🔄 데이터 관리</h4>
                     <div class="form-group">
@@ -5532,7 +5542,19 @@
             reader.readAsText(file);
         }
     </script>
-    <footer style="text-align:center;color:rgba(255,255,255,.85);font-size:12px;padding:14px 0 0;">Ver 1.91</footer>
+    <footer style="text-align:center;color:rgba(255,255,255,.85);font-size:12px;padding:14px 0 0;">Ver 1.92</footer>
+    <script>
+        // App-specific safety hooks; version manager itself is shared.
+        window.PWAUpdateHooks = {
+            canUpdate: () => !stopwatchState.isRunning && !timerState.isRunning && !timerState.isPaused &&
+                !routineState.isRunning && !routineState.isPaused && !routineState.isRestBetweenSetsPhase,
+            beforeUpdate: () => {
+                if (!window.PWAUpdateHooks.canUpdate()) throw new Error('운동을 종료한 후 업데이트해 주세요.');
+                saveData();
+                if (localStorage.getItem(DB_KEY) !== JSON.stringify(appData)) throw new Error('운동 데이터 저장 확인에 실패했습니다.');
+            }
+        };
+    </script>
     <script src="./pwa.js"></script>
 </body>
 </html>
